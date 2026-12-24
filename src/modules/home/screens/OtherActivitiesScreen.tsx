@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  Linking,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -26,6 +25,7 @@ import Colors from '../../../theme/colors';
 import FullScreenImage from '../../common/FullScreenImage';
 import InlineVideoPlayer from '../../common/InlineVideoPlayer';
 import ScreenLayout from '../../common/ScreenLayout';
+import {openWebLink} from '../../../utils/openWebLink';
 
 /**
  * Opens from the Home Homam or Other Spiritual Activities card.
@@ -116,7 +116,7 @@ const OtherActivitiesScreen = () => {
 
   const openLink = async (url: string) => {
     try {
-      await Linking.openURL(url);
+      await openWebLink(url);
     } catch {
       Alert.alert('Link', 'Could not open this link.');
     }

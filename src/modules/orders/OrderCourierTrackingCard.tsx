@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Clipboard,
-  Linking,
   Platform,
   StyleSheet,
   Text,
@@ -13,6 +12,7 @@ import {
 import {useLanguage} from '../../i18n/LanguageContext';
 import Colors from '../../theme/colors';
 import {formatCourierStatusLabel} from '../../utils/courierStatusLabel';
+import {openWebLink} from '../../utils/openWebLink';
 
 const resolveAwb = (order: any): string =>
   String(
@@ -72,8 +72,8 @@ const OrderCourierTrackingCard = ({order, compact}: Props) => {
     if (!trackingUrl) {
       return;
     }
-    Linking.openURL(trackingUrl).catch(() => {
-      Linking.openURL(
+    openWebLink(trackingUrl).catch(() => {
+      openWebLink(
         'https://www.dtdc.com/track-your-shipment/',
       ).catch(() => {});
     });

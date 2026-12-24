@@ -2,7 +2,6 @@ import React, {useCallback, useMemo, useState} from 'react';
 import {
   ActivityIndicator,
   Image,
-  Linking,
   StatusBar,
   StyleSheet,
   TouchableOpacity,
@@ -17,6 +16,7 @@ import Colors from '../../theme/colors';
 import {getLanguage} from '../../services/language';
 import {getValidSession, saveSession} from '../../services/session';
 import apiService from '../../services/apiService';
+import {openWebLink} from '../../utils/openWebLink';
 import {useBottomNavPad} from '../../utils/safeArea';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
@@ -80,7 +80,7 @@ const SplashScreen = ({navigation}: Props) => {
 
   const openSriUrjith = useCallback(async () => {
     try {
-      await Linking.openURL(SRI_URJITH_SITE);
+      await openWebLink(SRI_URJITH_SITE);
     } catch {
       // Ignore — welcome flow must stay usable if the browser fails.
     }

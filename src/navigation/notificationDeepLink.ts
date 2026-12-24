@@ -12,6 +12,7 @@ import {
   openSharedNotification,
   parseSharedNotificationSlug,
 } from './sharedNotificationLink';
+import {openWebLink} from '../utils/openWebLink';
 
 type PushLike = Record<string, any> | null | undefined;
 
@@ -88,7 +89,7 @@ export const openFromNotificationPayload = async (raw: PushLike) => {
     while (/[.,!?)]$/.test(cleanUrl)) {
       cleanUrl = cleanUrl.slice(0, -1);
     }
-    Linking.openURL(cleanUrl).catch(() => {
+    openWebLink(cleanUrl).catch(() => {
       navigateTo(
         'Notifications',
         notificationId ? {highlightId: notificationId} : undefined,
