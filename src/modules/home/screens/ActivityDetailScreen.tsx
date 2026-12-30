@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  Linking,
   ScrollView,
   StyleSheet,
   Text,
@@ -17,13 +16,13 @@ import {useLanguage} from '../../../i18n/LanguageContext';
 import {logEngagement} from '../../../services/engagement';
 import {playIntroVideo} from '../../../services/introVideos';
 import {resolveMediaUrl} from '../../../services/profilePhoto';
-import {openWebLink} from '../../../utils/openWebLink';
 import apiService, {getApiError} from '../../../services/apiService';
 import Colors from '../../../theme/colors';
 import {markAnnaUpdatesRead} from '../../donate/annaUpdates';
 import FullScreenImage from '../../common/FullScreenImage';
 import InlineVideoPlayer from '../../common/InlineVideoPlayer';
 import ScreenLayout from '../../common/ScreenLayout';
+import {openWebLink} from '../../../utils/openWebLink';
 
 type MediaItem = {type: 'image' | 'video' | 'audio'; url: string};
 

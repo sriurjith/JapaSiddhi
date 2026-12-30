@@ -24,9 +24,7 @@ const PrivacyPolicyScreen = () => {
         {t('privacyContactBody', {email: ENV.SUPPORT_EMAIL})}
       </Text>
       <TouchableOpacity
-        onPress={() => {
-          openWebLink(ENV.PRIVACY_POLICY_URL).catch(() => undefined);
-        }}>
+        onPress={() => openWebLink(ENV.PRIVACY_POLICY_URL).catch(() => undefined)}>
         <Text style={styles.link}>{t('privacyOpenOnline')}</Text>
       </TouchableOpacity>
     </ScreenLayout>

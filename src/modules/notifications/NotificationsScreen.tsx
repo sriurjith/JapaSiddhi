@@ -21,7 +21,6 @@ import ApiErrorPanel from '../common/ApiErrorPanel';
 import PrimaryButton from '../common/PrimaryButton';
 import ScreenLayout from '../common/ScreenLayout';
 import {getLocalizedNotification} from '../../utils/localizedContent';
-import {openWebLink} from '../../utils/openWebLink';
 import {
   dismissLingamAdviceBanner,
   isLingamAdviceNotification,
@@ -33,6 +32,7 @@ import {getStoredUser} from '../../services/session';
 import {clearAppBadge, setAppBadgeCount} from '../../services/appBadge';
 import {playIntroVideo} from '../../services/introVideos';
 import InlineVideoPlayer from '../common/InlineVideoPlayer';
+import {openWebLink} from '../../utils/openWebLink';
 
 const notificationEmoji = (item: any) => {
   const action = String(item.actionType || '');

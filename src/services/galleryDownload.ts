@@ -149,9 +149,7 @@ export const downloadGalleryPost = async (post: GalleryPost) => {
         quiet: true,
       });
     }
-    if (Platform.OS !== 'ios') {
-      Alert.alert('Downloaded', `${files.length} files saved to Downloads.`);
-    }
+    Alert.alert('Downloaded', `${files.length} files saved to Downloads.`);
     return;
   }
   if (files.length === 1) {
