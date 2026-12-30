@@ -53,6 +53,7 @@ import {
 } from '../../../utils/localizedContent';
 import Colors from '../../../theme/colors';
 import {STORE_URL} from '../../../constants/app';
+import {openWebLink} from '../../../utils/openWebLink';
 import AppHeader from '../../common/AppHeader';
 import BottomTabs from '../../common/BottomTabs';
 import PanchangDetails from '../../common/PanchangDetails';
@@ -77,7 +78,6 @@ import {
 } from '../../../services/calendarTasks';
 import {CalendarTask} from '../../../services/calendarTypes';
 import {formatClock} from '../../calendar/calendarLabels';
-import {openWebLink} from '../../../utils/openWebLink';
 
 const WHATSAPP_GROUP_URL =
   'https://chat.whatsapp.com/BC0GCM0K5UREZsYSonKFmo?s=cl&p=a&iam=2';
@@ -108,11 +108,11 @@ const HomeScreen = () => {
   const [refreshing, setRefreshing] = useState(false);
   // Unread Nithya Homam messages from the admin (0 for everyone else).
   const [homamUnread, setHomamUnread] = useState(0);
-  // Active Nithya Homam enrollment — Daily Activities Homam posts move to Our Services.
+  // Active Nithya Homam enrollment — Our Services opens the Homam screen.
   const [homamEnrolledActive, setHomamEnrolledActive] = useState(false);
   // Unread Anna Santharpana messages from the admin (0 for everyone else).
   const [annaUnread, setAnnaUnread] = useState(0);
-  // Active Anna Santharpana devotee — Daily Activities Anna posts move to Our Services.
+  // Active Anna Santharpana devotee — Our Services opens the Anna screen.
   const [annaEnrolledActive, setAnnaEnrolledActive] = useState(false);
 
   // Slow border blink so Panchangam / Meeting cards are easy to notice
@@ -1007,16 +1007,6 @@ const HomeScreen = () => {
         : activityCards.find(item => item.key === key);
     // Counts every tap (admin: Our Activities Analytics).
     logEngagement('ACTIVITY_OPEN', key, 'home');
-    // Enrolled devotees see Homam / Anna Daily Activities posts on Our Services instead.
-    if (
-      (key === 'homam' && homamEnrolledActive) ||
-      (key === 'annasantharpana' && annaEnrolledActive)
-    ) {
-      Alert.alert(card?.title || t('ourActivities'), t('activityNoData'), [
-        {text: t('ok') || 'OK'},
-      ]);
-      return;
-    }
     if (!info.hasData) {
       Alert.alert(card?.title || t('ourActivities'), t('activityNoData'), [
         {text: t('ok') || 'OK'},
@@ -1039,21 +1029,12 @@ const HomeScreen = () => {
       navigation.navigate('NithyaHomam');
       return;
     }
-    const homamInfo = activities.homam;
     // Enrolled + admin Homam messages → updates only (no enroll UI).
     if (homamUnread > 0) {
       navigation.navigate('HomamUpdates', {source: 'services'});
       return;
     }
-    // Enrolled + Daily Activities Homam posts → show that feed on Services path.
-    if (homamInfo.hasData) {
-      setSeenVersions(prev => ({...prev, homam: homamInfo.version}));
-      void markActivitySeen('homam', homamInfo.version);
-      logEngagement('ACTIVITY_OPEN', 'homam', 'services');
-      navigation.navigate('OtherActivities', {feed: 'homam'});
-      return;
-    }
-    // Enrolled but no Homam data yet → status / enroll screen.
+    // Enrolled → Homam status screen. Daily Activities posts stay on that card.
     navigation.navigate('NithyaHomam');
   };
 
@@ -1062,18 +1043,11 @@ const HomeScreen = () => {
       navigation.navigate('Donate');
       return;
     }
-    const annaInfo = activities.annasantharpana;
     if (annaUnread > 0) {
       navigation.navigate('AnnaUpdates', {source: 'services'});
       return;
     }
-    if (annaInfo.hasData) {
-      setSeenVersions(prev => ({...prev, annasantharpana: annaInfo.version}));
-      void markActivitySeen('annasantharpana', annaInfo.version);
-      logEngagement('ACTIVITY_OPEN', 'annasantharpana', 'services');
-      navigation.navigate('ActivityDetail', {activityKey: 'annasantharpana'});
-      return;
-    }
+    // Enrolled → Anna screen. Daily Activities posts stay on that card.
     navigation.navigate('Donate');
   };
 
@@ -1408,15 +1382,9 @@ const HomeScreen = () => {
           <View style={[styles.grid, styles.activityGrid]}>
             {activityCards.map(card => {
               const info = activities[card.key];
-              // Enrolled: Homam / Anna Daily Activities notice/data lives on Our Services.
-              const hideForEnrolled =
-                (card.key === 'homam' && homamEnrolledActive) ||
-                (card.key === 'annasantharpana' && annaEnrolledActive);
               const isNew =
-                !hideForEnrolled &&
-                info.hasData &&
-                seenVersions[card.key] !== info.version;
-              const dateLabel = hideForEnrolled ? '' : info.dateLabel;
+                info.hasData && seenVersions[card.key] !== info.version;
+              const dateLabel = info.dateLabel;
               return (
                 <View key={card.key} style={styles.activityCol}>
                   <TouchableOpacity
@@ -1585,19 +1553,7 @@ const HomeScreen = () => {
               const outOfStock =
                 isSevaStockRoute(item.route) &&
                 !isSevaOfferingInStock(sevaStock, item.route);
-              const homamActivityNew =
-                item.route === 'NithyaHomam' &&
-                homamEnrolledActive &&
-                activities.homam.hasData &&
-                seenVersions.homam !== activities.homam.version;
-              const annaActivityNew =
-                item.route === 'Donate' &&
-                annaEnrolledActive &&
-                activities.annasantharpana.hasData &&
-                seenVersions.annasantharpana !==
-                  activities.annasantharpana.version;
               // Red card + badge = unread admin messages for that seva.
-              // Enrolled: also surface Daily Activities Homam / Anna posts here.
               const templeReclaimUnread =
                 templeReclaimOngoingCount > 0 &&
                 templeReclaimLatestId > templeReclaimSeenId
@@ -1611,12 +1567,7 @@ const HomeScreen = () => {
                     : item.route === 'TempleReclaim'
                       ? templeReclaimUnread
                       : 0;
-              const activityNewCount =
-                (homamActivityNew ? 1 : 0) + (annaActivityNew ? 1 : 0);
-              const noticeCount =
-                sevaUnread + activityNewCount > 0
-                  ? sevaUnread + activityNewCount
-                  : 0;
+              const noticeCount = sevaUnread > 0 ? sevaUnread : 0;
               // Our Services tiles always show their Book Here / Enroll Here subtitle.
               const servicesSub = item.sub;
               return (

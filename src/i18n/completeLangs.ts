@@ -2,6 +2,9 @@ import en, {TranslationDict} from './en';
 
 export const kn: TranslationDict = {
   ...en,
+  share: 'ಹಂಚಿಕೊಳ್ಳಿ',
+  calculatedTotalCount: 'ಒಟ್ಟು ಸಂಖ್ಯೆ : {{count}}',
+  autoSaveFailedNote: 'ಆಟೋ-ಸೇವ್ ಈಗ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಉಳಿಸಲು “ಸೆಷನ್ ಉಳಿಸಿ” ಒತ್ತಿರಿ.',
   preferDate: 'ಆದ್ಯತೆಯ ದಿನಾಂಕ',
   selectPreferDate: 'ಆದ್ಯತೆಯ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
   selectOccasion: 'ಸಂದರ್ಭವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
@@ -34,6 +37,8 @@ export const kn: TranslationDict = {
   regionRequiredTitle: 'ಸ್ಥಳ ಸೇರಿಸಿ',
   regionRequiredMessage: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪ್ರದೇಶ ಅಥವಾ ಸ್ಥಳವನ್ನು ಸೇರಿಸಿ. ಇದು ಅಗತ್ಯ.',
   pinNotFound: 'ಆ ಪಿನ್ ಕೋಡ್ ಸಿಗಲಿಲ್ಲ. ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+  pinSelectPlace: 'ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+  pinShowAllPlaces: 'ಎಲ್ಲಾ ಸ್ಥಳಗಳನ್ನು ತೋರಿಸಿ',
   socialDetailsMessage: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಮೊಬೈಲ್, ಜನ್ಮದಿನಾಂಕ ಮತ್ತು ಪಿನ್ ಕೋಡ್ ನಮೂದಿಸಿ.',
   enterDateOfBirth: 'ಜನ್ಮ ದಿನಾಂಕವನ್ನು DD-MM-YYYY ರೂಪದಲ್ಲಿ ನಮೂದಿಸಿ.',
   tileRamakoti: 'ರಾಮ ಕೋಟಿ ಪುಸ್ತಕಗಳು',
@@ -669,6 +674,8 @@ export const kn: TranslationDict = {
   updating: 'ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ...',
   newOrSelectedAddress: 'ಹೊಸ ಅಥವಾ ಆಯ್ಕೆ ಮಾಡಿದ ವಿಳಾಸ',
   deliveryAddress: 'ವಿತರಣೆ ವಿಳಾಸ',
+  addressEnglishOnlyError: 'ದಯವಿಟ್ಟು ವಿಳಾಸವನ್ನು ಇಂಗ್ಲಿಷ್ ಭಾಷೆಯಲ್ಲಿ ಮಾತ್ರ ನಮೂದಿಸಿ.',
+  addressEnglishOnlyNote: 'ದಯವಿಟ್ಟು ವಿಳಾಸವನ್ನು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತ್ರ ನಮೂದಿಸಿ.',
   addressDetailedHint:
     'ದಯವಿಟ್ಟು ಡೋರ್ ನಂಬರ್, ಫ್ಲಾಟ್ ನಂಬರ್, ರಸ್ತೆ ಮತ್ತು ಪ್ರದೇಶದ ಹೆಸರನ್ನು ನಮೂದಿಸುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
   annadanamCommentsPlaceholder:
@@ -745,7 +752,8 @@ export const kn: TranslationDict = {
   homamDakshina1to10: '₹500 ನೀವು 1 ರಿಂದ 10ರೊಳಗೆ ನೋಂದಾಯಿಸಿದರೆ',
   homamDakshina11to20: '₹300 ನೀವು 11 ರಿಂದ 20ರೊಳಗೆ ನೋಂದಾಯಿಸಿದರೆ',
   homamDakshina21to25: '₹200 ನೀವು 21 ರಿಂದ 25ರೊಳಗೆ ನೋಂದಾಯಿಸಿದರೆ',
-  homamDakshina26plus: '₹100 ನೀವು 26ರಿಂದ ಮುಂದೆ ನೋಂದಾಯಿಸಿದರೆ',
+  homamDakshina26plus:
+    '₹500 ನೀವು 26ರಿಂದ ಮುಂದೆ ನೋಂದಾಯಿಸಿದರೆ. ಈ ಪಾವತಿಯನ್ನು ಮುಂದಿನ ತಿಂಗಳಿಗೆ ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ, ನಿಮ್ಮ ಮುಂದಿನ ಪಾವತಿ ದಿನಾಂಕ {{date}}.',
   homamDakshinaToday: 'ಇಂದಿನ ನಿಮ್ಮ ದಕ್ಷಿಣೆ: ₹{{amount}}',
   homamDakshinaEveryMonth:
     'ಈ ದರಗಳು ಪ್ರತಿ ತಿಂಗಳು ಅನ್ವಯಿಸುತ್ತವೆ, ನೀವು ಪಾವತಿಸುವ ದಿನಾಂಕದ ಆಧಾರದ ಮೇಲೆ.',

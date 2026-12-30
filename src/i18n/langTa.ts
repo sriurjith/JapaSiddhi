@@ -2,6 +2,9 @@ import en, {TranslationDict} from './en';
 
 export const ta: TranslationDict = {
   ...en,
+  share: 'பகிரவும்',
+  calculatedTotalCount: 'மொத்த எண்ணிக்கை : {{count}}',
+  autoSaveFailedNote: 'தானாகச் சேமிப்பு இப்போது சேமிக்க முடியவில்லை. உங்கள் முன்னேற்றத்தைச் சேமிக்க “அமர்வைச் சேமி” என்பதை அழுத்தவும்.',
   preferDate: 'விருப்ப தேதி',
   selectPreferDate: 'விருப்ப தேதியைத் தேர்ந்தெடுக்கவும்.',
   selectOccasion: 'ஒரு சந்தர்ப்பத்தைத் தேர்ந்தெடுக்கவும்.',
@@ -34,6 +37,8 @@ export const ta: TranslationDict = {
   regionRequiredTitle: 'இடத்தைச் சேர்க்கவும்',
   regionRequiredMessage: 'உங்கள் பகுதி அல்லது இடத்தைச் சேர்க்கவும். இது அவசியம்.',
   pinNotFound: 'அந்த பின்கோடு கிடைக்கவில்லை. சரிபார்த்து மீண்டும் முயலவும்.',
+  pinSelectPlace: 'உங்கள் இடத்தைத் தேர்ந்தெடுக்கவும்',
+  pinShowAllPlaces: 'அனைத்து இடங்களையும் காட்டு',
   socialDetailsMessage: 'உங்கள் மொபைல், பிறந்த தேதி மற்றும் பின்கோடை உள்ளிடவும்.',
   enterDateOfBirth: 'பிறந்த தேதியை DD-MM-YYYY வடிவத்தில் உள்ளிடுங்கள்.',
   tileRamakoti: 'ராம கோடி புத்தகங்கள்',
@@ -670,6 +675,8 @@ export const ta: TranslationDict = {
   updating: 'புதுப்பிக்கிறது...',
   newOrSelectedAddress: 'புதிய அல்லது தேர்ந்தெடுக்கப்பட்ட முகவரி',
   deliveryAddress: 'டெலிவரி முகவரி',
+  addressEnglishOnlyError: 'தயவுசெய்து முகவரியை ஆங்கில மொழியில் மட்டும் உள்ளிடவும்.',
+  addressEnglishOnlyNote: 'தயவுசெய்து முகவரியை ஆங்கிலத்தில் மட்டும் உள்ளிடவும்.',
   addressDetailedHint:
     'கதவு எண், பிளாட் எண், தெரு மற்றும் பகுதியின் பெயரை உள்ளிடுவதை உறுதிப்படுத்தவும்.',
   annadanamCommentsPlaceholder:
@@ -746,7 +753,8 @@ export const ta: TranslationDict = {
   homamDakshina1to10: '₹500 நீங்கள் 1 முதல் 10 தேதிக்குள் சேர்ந்தால்',
   homamDakshina11to20: '₹300 நீங்கள் 11 முதல் 20 தேதிக்குள் சேர்ந்தால்',
   homamDakshina21to25: '₹200 நீங்கள் 21 முதல் 25 தேதிக்குள் சேர்ந்தால்',
-  homamDakshina26plus: '₹100 நீங்கள் 26 தேதி முதல் சேர்ந்தால்',
+  homamDakshina26plus:
+    '₹500 நீங்கள் 26 தேதி முதல் சேர்ந்தால். இந்தக் கட்டணம் அடுத்த மாதத்திற்கானது, உங்கள் அடுத்த கட்டண தேதி {{date}}.',
   homamDakshinaToday: 'இன்றைய உங்கள் தட்சிணை: ₹{{amount}}',
   homamDakshinaEveryMonth:
     'இந்தக் கட்டணங்கள் ஒவ்வொரு மாதமும் பொருந்தும்; நீங்கள் செலுத்தும் தேதியின் அடிப்படையில்.',

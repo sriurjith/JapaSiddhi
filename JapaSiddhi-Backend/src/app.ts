@@ -296,6 +296,8 @@ app.get(
       '/annadanam',
       '/samuhika',
       '/samuhika/*',
+      '/n',
+      '/n/*',
     ];
     res.setHeader('Content-Type', 'application/json');
     res.json({

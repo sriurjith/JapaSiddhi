@@ -2,6 +2,9 @@ import en, {TranslationDict} from './en';
 
 export const bn: TranslationDict = {
   ...en,
+  share: 'শেয়ার করুন',
+  calculatedTotalCount: 'মোট সংখ্যা : {{count}}',
+  autoSaveFailedNote: 'অটো-সেভ এখন সংরক্ষণ করতে পারেনি। আপনার অগ্রগতি সংরক্ষণ করতে “সেশন সংরক্ষণ করুন” টিপুন।',
   preferDate: 'পছন্দের তারিখ',
   selectPreferDate: 'পছন্দের তারিখ বেছে নিন।',
   selectOccasion: 'একটি উপলক্ষ বেছে নিন।',
@@ -34,6 +37,8 @@ export const bn: TranslationDict = {
   regionRequiredTitle: 'স্থান যোগ করুন',
   regionRequiredMessage: 'অনুগ্রহ করে আপনার অঞ্চল বা স্থান যোগ করুন। এটি আবশ্যক।',
   pinNotFound: 'এই পিন কোড পাওয়া যায়নি। দেখে আবার চেষ্টা করুন।',
+  pinSelectPlace: 'আপনার স্থান বেছে নিন',
+  pinShowAllPlaces: 'সব স্থান দেখান',
   socialDetailsMessage: 'অনুগ্রহ করে মোবাইল, জন্মতারিখ এবং পিন কোড লিখুন।',
   enterDateOfBirth: 'জন্মতারিখ DD-MM-YYYY আকারে লিখুন।',
   tileRamakoti: 'রাম কোটি বই',
@@ -617,6 +622,8 @@ export const bn: TranslationDict = {
   savedAddresses: 'সংরক্ষিত ঠিকানা',
   newOrSelectedAddress: 'নতুন বা নির্বাচিত ঠিকানা',
   deliveryAddress: 'ডেলিভারি ঠিকানা',
+  addressEnglishOnlyError: 'অনুগ্রহ করে ঠিকানা শুধুমাত্র ইংরেজি ভাষায় লিখুন।',
+  addressEnglishOnlyNote: 'অনুগ্রহ করে ঠিকানা শুধুমাত্র ইংরেজিতে লিখুন।',
   addressDetailedHint:
     'অনুগ্রহ করে বাড়ির নম্বর, ফ্ল্যাট নম্বর, রাস্তা এবং এলাকার নাম উল্লেখ করুন।',
   annadanamCommentsPlaceholder:
@@ -695,7 +702,8 @@ export const bn: TranslationDict = {
   homamDakshina1to10: '₹500 যদি আপনি ১ থেকে ১০ তারিখের মধ্যে নথিভুক্ত হন',
   homamDakshina11to20: '₹300 যদি আপনি ১১ থেকে ২০ তারিখের মধ্যে নথিভুক্ত হন',
   homamDakshina21to25: '₹200 যদি আপনি ২১ থেকে ২৫ তারিখের মধ্যে নথিভুক্ত হন',
-  homamDakshina26plus: '₹100 যদি আপনি ২৬ তারিখ থেকে নথিভুক্ত হন',
+  homamDakshina26plus:
+    '₹500 যদি আপনি ২৬ তারিখ থেকে নথিভুক্ত হন। এই পেমেন্ট পরের মাসের জন্য ধরা হবে, আপনার পরবর্তী পেমেন্টের তারিখ {{date}}।',
   homamDakshinaToday: 'আজকের আপনার দক্ষিণা: ₹{{amount}}',
   annaUpdatesTitle: 'অন্নদান আপডেট',
   annaUpdatesStrip: 'অন্নদান আপডেট',

@@ -146,6 +146,7 @@ import AdminCancelledOrdersScreen from '../modules/admin/AdminCancelledOrdersScr
 import AdminOrderHistoryScreen from '../modules/admin/AdminOrderHistoryScreen';
 import AdminOrderBlockedUsersScreen from '../modules/admin/AdminOrderBlockedUsersScreen';
 import AdminOutOfDtdcOrdersScreen from '../modules/admin/AdminOutOfDtdcOrdersScreen';
+import AdminDeliveryPlatformsScreen from '../modules/admin/AdminDeliveryPlatformsScreen';
 import AdminOrderDetailsScreen from '../modules/admin/AdminOrderDetailsScreen';
 import AdminProductsScreen from '../modules/admin/AdminProductsScreen';
 import AdminYantrasScreen from '../modules/admin/AdminYantrasScreen';
@@ -160,6 +161,7 @@ import AdminBannerAnalyticsScreen from '../modules/admin/AdminBannerAnalyticsScr
 import AdminHomamAnalyticsScreen from '../modules/admin/AdminHomamAnalyticsScreen';
 import AdminAnnaAnalyticsScreen from '../modules/admin/AdminAnnaAnalyticsScreen';
 import AdminActivitiesScreen from '../modules/admin/AdminActivitiesScreen';
+import AdminNotificationTemplatesScreen from '../modules/admin/AdminNotificationTemplatesScreen';
 import AdminActivityAnalyticsScreen from '../modules/admin/AdminActivityAnalyticsScreen';
 import AdminTop10ListScreen from '../modules/admin/AdminTop10ListScreen';
 import AdminTodosScreen from '../modules/admin/AdminTodosScreen';
@@ -554,6 +556,7 @@ export type RootStackParamList = {
   AdminOrderHistory: undefined;
   AdminOrderBlockedUsers: undefined;
   AdminOutOfDtdcOrders: undefined;
+  AdminDeliveryPlatforms: undefined;
   AdminAutopayRequests: undefined;
   AdminSeva: undefined;
   AdminSevaDetailList:
@@ -620,6 +623,7 @@ export type RootStackParamList = {
   AdminHomamAnalytics: undefined;
   AdminAnnaAnalytics: undefined;
   AdminActivities: undefined;
+  AdminNotificationTemplates: undefined;
   AdminActivityAnalytics: undefined;
   AdminTop10List: undefined;
   AdminTodos: undefined;
@@ -799,6 +803,9 @@ const ProtectedAdminOrderBlockedUsers = withAdminAuth(
 const ProtectedAdminOutOfDtdcOrders = withAdminAuth(
   AdminOutOfDtdcOrdersScreen,
 );
+const ProtectedAdminDeliveryPlatforms = withAdminAuth(
+  AdminDeliveryPlatformsScreen,
+);
 const ProtectedAdminAutopayRequests = withAdminAuth(AdminAutopayRequestsScreen);
 const ProtectedAdminSeva = withAdminAuth(AdminSevaScreen);
 const ProtectedAdminSevaDetailList = withAdminAuth(AdminSevaDetailListScreen);
@@ -827,6 +834,9 @@ const ProtectedAdminBannerAnalytics = withAdminAuth(AdminBannerAnalyticsScreen);
 const ProtectedAdminHomamAnalytics = withAdminAuth(AdminHomamAnalyticsScreen);
 const ProtectedAdminAnnaAnalytics = withAdminAuth(AdminAnnaAnalyticsScreen);
 const ProtectedAdminActivities = withAdminAuth(AdminActivitiesScreen);
+const ProtectedAdminNotificationTemplates = withAdminAuth(
+  AdminNotificationTemplatesScreen,
+);
 const ProtectedAdminActivityAnalytics = withAdminAuth(
   AdminActivityAnalyticsScreen,
 );
@@ -1227,6 +1237,10 @@ const AppNavigator = () => {
           component={ProtectedAdminOutOfDtdcOrders}
         />
         <Stack.Screen
+          name="AdminDeliveryPlatforms"
+          component={ProtectedAdminDeliveryPlatforms}
+        />
+        <Stack.Screen
           name="AdminAutopayRequests"
           component={ProtectedAdminAutopayRequests}
         />
@@ -1278,6 +1292,10 @@ const AppNavigator = () => {
         <Stack.Screen
           name="AdminActivities"
           component={ProtectedAdminActivities}
+        />
+        <Stack.Screen
+          name="AdminNotificationTemplates"
+          component={ProtectedAdminNotificationTemplates}
         />
         <Stack.Screen
           name="AdminActivityAnalytics"

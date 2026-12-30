@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Linking,
   ScrollView,
   StyleSheet,
   Text,
@@ -16,17 +17,17 @@ import {useLanguage} from '../../../i18n/LanguageContext';
 import {logEngagement} from '../../../services/engagement';
 import {playIntroVideo} from '../../../services/introVideos';
 import {resolveMediaUrl} from '../../../services/profilePhoto';
+import {openWebLink} from '../../../utils/openWebLink';
 import apiService, {getApiError} from '../../../services/apiService';
 import Colors from '../../../theme/colors';
 import {markAnnaUpdatesRead} from '../../donate/annaUpdates';
 import FullScreenImage from '../../common/FullScreenImage';
 import InlineVideoPlayer from '../../common/InlineVideoPlayer';
 import ScreenLayout from '../../common/ScreenLayout';
-import {openWebLink} from '../../../utils/openWebLink';
 
 type MediaItem = {type: 'image' | 'video' | 'audio'; url: string};
 
-type ActivityDetail = {
+export type ActivityDetail = {
   key: string;
   hasData: boolean;
   title: string;
@@ -60,6 +61,161 @@ const mediaFromRow = (row: any): MediaItem[] => {
   return legacy;
 };
 
+/** The post content members see. Also used by the admin preview. */
+export const ActivityDetailContent = ({
+  item,
+  annaEnrolled = false,
+}: {
+  item: ActivityDetail;
+  annaEnrolled?: boolean;
+}) => {
+  const {t} = useLanguage();
+  const {width: screenWidth} = useWindowDimensions();
+  const [playing, setPlaying] = useState<string>('');
+  const [viewerUri, setViewerUri] = useState<string | null>(null);
+  const cardName =
+    item.key === 'homam' ? t('tileHomamActivity') : t('tileAnnadanam');
+
+  const photos = (item?.media || []).filter(entry => entry.type === 'image');
+  const videos = (item?.media || []).filter(entry => entry.type === 'video');
+  const audios = (item?.media || []).filter(entry => entry.type === 'audio');
+
+  // Photos are shown at a fixed 4:3 frame so a gallery of mixed sizes lines up.
+  const photoWidth = Math.max(160, screenWidth - 32);
+  const photoHeight = Math.round(photoWidth * 0.75);
+
+  const playAudio = async (url: string, slot: string) => {
+    const uri = resolveMediaUrl(url);
+    if (!uri || playing) {
+      return;
+    }
+    setPlaying(slot);
+    const ok = await playIntroVideo(uri);
+    setPlaying('');
+    if (!ok) {
+      Alert.alert('Audio', 'Could not play this audio. Check your connection.');
+    }
+  };
+
+  const openLink = async (url: string) => {
+    try {
+      await openWebLink(url);
+    } catch {
+      Alert.alert('Link', 'Could not open this link.');
+    }
+  };
+
+  return (
+    <View>
+      <Text style={styles.cardName}>{cardName}</Text>
+      {item.key === 'annasantharpana' && annaEnrolled && item.hasData ? (
+        <Text style={styles.subscriptionHeading}>
+          Monthly Subscription Post
+        </Text>
+      ) : null}
+      {item.dateLabel ? (
+        <Text style={styles.date}>{item.dateLabel}</Text>
+      ) : null}
+
+      {!item.hasData ? (
+        <Text style={styles.messageText}>{t('activityNoData')}</Text>
+      ) : null}
+
+      {item.title ? <Text style={styles.title}>{item.title}</Text> : null}
+      {item.subtitle ? (
+        <Text style={styles.subtitle}>{item.subtitle}</Text>
+      ) : null}
+
+      {photos.length > 0 ? (
+        <>
+          <ScrollView
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={photos.length > 1}
+            style={styles.gallery}>
+            {photos.map((photo, index) => {
+              const uri = resolveMediaUrl(photo.url);
+              return (
+                <TouchableOpacity
+                  key={`photo-${index}-${photo.url}`}
+                  activeOpacity={0.9}
+                  onPress={() => setViewerUri(uri)}
+                  accessibilityLabel="Open photo full screen"
+                  style={{width: photoWidth, marginRight: 8}}>
+                  <Image
+                    source={{uri: uri || undefined}}
+                    style={[styles.image, {width: photoWidth, height: photoHeight}]}
+                    resizeMode="contain"
+                  />
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+          <Text style={styles.imageHint}>
+            {photos.length > 1
+              ? `${photos.length} photos · swipe to see more · tap to view full screen`
+              : 'Tap photo to view full screen'}
+          </Text>
+          <FullScreenImage
+            uri={viewerUri || ''}
+            visible={Boolean(viewerUri)}
+            onClose={() => setViewerUri(null)}
+          />
+        </>
+      ) : null}
+
+      {videos.map((video, index) => (
+        <InlineVideoPlayer
+          key={`video-${index}-${video.url}`}
+          uri={video.url}
+          height={220}
+        />
+      ))}
+
+      {audios.map((audio, index) => {
+        const slot = `audio-${index}`;
+        return (
+          <TouchableOpacity
+            key={slot}
+            style={styles.mediaCard}
+            activeOpacity={0.85}
+            disabled={Boolean(playing)}
+            onPress={() => void playAudio(audio.url, slot)}>
+            {playing === slot ? (
+              <ActivityIndicator size="small" color={Colors.templeGold} />
+            ) : (
+              <Text style={styles.mediaIcon}>🔊</Text>
+            )}
+            <Text style={styles.mediaLabel}>
+              {playing === slot
+                ? 'Opening audio…'
+                : audios.length > 1
+                  ? `Tap to play audio ${index + 1}`
+                  : 'Tap to play audio'}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+
+      {item.description ? (
+        <Text style={styles.description}>{item.description}</Text>
+      ) : null}
+
+      {item.linkUrl ? (
+        <TouchableOpacity
+          style={styles.linkBtn}
+          activeOpacity={0.85}
+          onPress={() => void openLink(item.linkUrl)}>
+          <Text style={styles.linkText} numberOfLines={1}>
+            🔗{' '}
+            {item.linkLabel || item.linkUrl.replace(/^https?:\/\//i, '')}
+          </Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+};
+
 /**
  * Opens from the Home "Our Activities" cards (Anna Santharpana / Homam).
  * Shows everything the admin added: photos (swipe through), videos, audio,
@@ -68,17 +224,12 @@ const mediaFromRow = (row: any): MediaItem[] => {
 const ActivityDetailScreen = () => {
   const route = useRoute<any>();
   const {t, language} = useLanguage();
-  const {width: screenWidth} = useWindowDimensions();
   const activityKey: string = route.params?.activityKey || '';
   const [item, setItem] = useState<ActivityDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [playing, setPlaying] = useState<string>('');
-  const [viewerUri, setViewerUri] = useState<string | null>(null);
+  const [annaEnrolled, setAnnaEnrolled] = useState(false);
   const postOpenLogged = useRef(false);
-
-  const cardName =
-    activityKey === 'homam' ? t('tileHomamActivity') : t('tileAnnadanam');
 
   const load = useCallback(async () => {
     if (!activityKey) {
@@ -89,9 +240,17 @@ const ActivityDetailScreen = () => {
     setLoading(true);
     setError('');
     try {
-      const response = await apiService.get(`/activities/${activityKey}`, {
-        params: {lang: language || 'en'},
-      });
+      const [response, annaRes] = await Promise.all([
+        apiService.get(`/activities/${activityKey}`, {
+          params: {lang: language || 'en'},
+        }),
+        activityKey === 'annasantharpana'
+          ? apiService.get('/donations/anna-status').catch(() => null)
+          : Promise.resolve(null),
+      ]);
+      setAnnaEnrolled(
+        activityKey === 'annasantharpana' && Boolean(annaRes?.data?.data?.id),
+      );
       const row = response.data?.data;
       if (!row) {
         throw new Error(t('activityNoData'));
@@ -135,35 +294,6 @@ const ActivityDetailScreen = () => {
     void load();
   }, [load]);
 
-  const photos = (item?.media || []).filter(entry => entry.type === 'image');
-  const videos = (item?.media || []).filter(entry => entry.type === 'video');
-  const audios = (item?.media || []).filter(entry => entry.type === 'audio');
-
-  // Photos are shown at a fixed 4:3 frame so a gallery of mixed sizes lines up.
-  const photoWidth = Math.max(160, screenWidth - 32);
-  const photoHeight = Math.round(photoWidth * 0.75);
-
-  const playAudio = async (url: string, slot: string) => {
-    const uri = resolveMediaUrl(url);
-    if (!uri || playing) {
-      return;
-    }
-    setPlaying(slot);
-    const ok = await playIntroVideo(uri);
-    setPlaying('');
-    if (!ok) {
-      Alert.alert('Audio', 'Could not play this audio. Check your connection.');
-    }
-  };
-
-  const openLink = async (url: string) => {
-    try {
-      await openWebLink(url);
-    } catch {
-      Alert.alert('Link', 'Could not open this link.');
-    }
-  };
-
   return (
     <ScreenLayout title="Japa Siddhi" showBack>
       {loading ? (
@@ -182,108 +312,7 @@ const ActivityDetailScreen = () => {
       ) : null}
 
       {!loading && !error && item ? (
-        <View>
-          <Text style={styles.cardName}>{cardName}</Text>
-          {item.dateLabel ? (
-            <Text style={styles.date}>{item.dateLabel}</Text>
-          ) : null}
-
-          {!item.hasData ? (
-            <Text style={styles.messageText}>{t('activityNoData')}</Text>
-          ) : null}
-
-          {item.title ? <Text style={styles.title}>{item.title}</Text> : null}
-          {item.subtitle ? (
-            <Text style={styles.subtitle}>{item.subtitle}</Text>
-          ) : null}
-
-          {photos.length > 0 ? (
-            <>
-              <ScrollView
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={photos.length > 1}
-                style={styles.gallery}>
-                {photos.map((photo, index) => {
-                  const uri = resolveMediaUrl(photo.url);
-                  return (
-                    <TouchableOpacity
-                      key={`photo-${index}-${photo.url}`}
-                      activeOpacity={0.9}
-                      onPress={() => setViewerUri(uri)}
-                      accessibilityLabel="Open photo full screen"
-                      style={{width: photoWidth, marginRight: 8}}>
-                      <Image
-                        source={{uri: uri || undefined}}
-                        style={[styles.image, {width: photoWidth, height: photoHeight}]}
-                        resizeMode="contain"
-                      />
-                    </TouchableOpacity>
-                  );
-                })}
-              </ScrollView>
-              <Text style={styles.imageHint}>
-                {photos.length > 1
-                  ? `${photos.length} photos · swipe to see more · tap to view full screen`
-                  : 'Tap photo to view full screen'}
-              </Text>
-              <FullScreenImage
-                uri={viewerUri || ''}
-                visible={Boolean(viewerUri)}
-                onClose={() => setViewerUri(null)}
-              />
-            </>
-          ) : null}
-
-          {videos.map((video, index) => (
-            <InlineVideoPlayer
-              key={`video-${index}-${video.url}`}
-              uri={video.url}
-              height={220}
-            />
-          ))}
-
-          {audios.map((audio, index) => {
-            const slot = `audio-${index}`;
-            return (
-              <TouchableOpacity
-                key={slot}
-                style={styles.mediaCard}
-                activeOpacity={0.85}
-                disabled={Boolean(playing)}
-                onPress={() => void playAudio(audio.url, slot)}>
-                {playing === slot ? (
-                  <ActivityIndicator size="small" color={Colors.templeGold} />
-                ) : (
-                  <Text style={styles.mediaIcon}>🔊</Text>
-                )}
-                <Text style={styles.mediaLabel}>
-                  {playing === slot
-                    ? 'Opening audio…'
-                    : audios.length > 1
-                      ? `Tap to play audio ${index + 1}`
-                      : 'Tap to play audio'}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-
-          {item.description ? (
-            <Text style={styles.description}>{item.description}</Text>
-          ) : null}
-
-          {item.linkUrl ? (
-            <TouchableOpacity
-              style={styles.linkBtn}
-              activeOpacity={0.85}
-              onPress={() => void openLink(item.linkUrl)}>
-              <Text style={styles.linkText} numberOfLines={1}>
-                🔗{' '}
-                {item.linkLabel || item.linkUrl.replace(/^https?:\/\//i, '')}
-              </Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
+        <ActivityDetailContent item={item} annaEnrolled={annaEnrolled} />
       ) : null}
     </ScreenLayout>
   );
@@ -312,6 +341,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
     color: Colors.leafGreen,
+  },
+  subscriptionHeading: {
+    marginTop: 8,
+    color: '#B45309',
+    fontWeight: '900',
+    fontSize: 15,
   },
   date: {
     marginTop: 2,

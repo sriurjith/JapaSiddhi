@@ -103,6 +103,7 @@ export const mapProfile = (data: any) => {
       data.preferredLanguageName ?? data.preferred_language_name ?? '',
     address: data.address ?? '',
     postalCode: data.postalCode ?? data.postal_code ?? data.pinCode ?? '',
+    pinCode: data.postalCode ?? data.postal_code ?? data.pinCode ?? '',
     maritalStatus: data.maritalStatus ?? data.marital_status ?? '',
     spouseName: data.spouseName ?? data.spouse_name ?? '',
     spouseDob: data.spouseDob ?? data.spouse_dob ?? '',
@@ -114,6 +115,18 @@ export const mapProfile = (data: any) => {
     profileImage: data.profilePhoto ?? data.profile_photo ?? data.profileImage ?? null,
     profileCompleted: data.profileCompleted ?? data.profile_completed,
   };
+};
+
+const pinLookups = new Map<string, Promise<any>>();
+
+/** The saved city when it is one of this PIN's places, else the default. */
+export const savedPinPlace = (found: any, saved: unknown): string => {
+  const wanted = String(saved || '').trim().toLowerCase();
+  const places: string[] = Array.isArray(found?.places) ? found.places : [];
+  return (
+    (wanted && places.find(name => String(name).toLowerCase() === wanted)) ||
+    String(found?.cityName || '')
+  );
 };
 
 class ProfileApi {
@@ -242,9 +255,21 @@ class ProfileApi {
     return response.data;
   }
 
-  async lookupPin(pin: string) {
-    const response = await apiService.get(`/master/pincode/${pin}`);
-    return response.data?.data;
+  async lookupPin(pin: string, place?: string): Promise<any> {
+    const key = `${pin}|${place || ''}`;
+    const cached = pinLookups.get(key);
+    if (cached) {
+      return cached;
+    }
+    const request = apiService
+      .get(`/master/pincode/${pin}`, place ? {params: {place}} : undefined)
+      .then(response => response.data?.data)
+      .catch(error => {
+        pinLookups.delete(key);
+        throw error;
+      });
+    pinLookups.set(key, request);
+    return request;
   }
 
   async uploadPhoto(photo: PickedPhoto) {

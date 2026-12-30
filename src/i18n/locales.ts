@@ -15,6 +15,9 @@ import {calLangPack} from './calLangPack';
 /** Hindi */
 export const hi: TranslationDict = {
   ...en,
+  share: 'शेयर करें',
+  calculatedTotalCount: 'कुल संख्या : {{count}}',
+  autoSaveFailedNote: 'ऑटो-सेव अभी सहेज नहीं सका। अपनी प्रगति सहेजने के लिए “सत्र सहेजें” दबाएँ।',
   preferDate: 'पसंदीदा तिथि',
   selectPreferDate: 'पसंदीदा तिथि चुनें।',
   selectOccasion: 'अवसर चुनें।',
@@ -47,6 +50,8 @@ export const hi: TranslationDict = {
   regionRequiredTitle: 'स्थान जोड़ें',
   regionRequiredMessage: 'कृपया अपना क्षेत्र या स्थान जोड़ें। यह जरूरी है।',
   pinNotFound: 'यह पिन कोड नहीं मिला। जाँच करें और फिर कोशिश करें।',
+  pinSelectPlace: 'अपना स्थान चुनें',
+  pinShowAllPlaces: 'सभी स्थान दिखाएँ',
   socialDetailsMessage: 'कृपया अपना मोबाइल, जन्मतिथि और पिन कोड दर्ज करें।',
   enterDateOfBirth: 'जन्म तिथि DD-MM-YYYY के रूप में लिखें।',
   tileRamakoti: 'राम कोटि पुस्तकें',
@@ -736,6 +741,8 @@ export const hi: TranslationDict = {
   updating: 'अपडेट हो रहा है...',
   newOrSelectedAddress: 'नया या चुना हुआ पता',
   deliveryAddress: 'डिलीवरी पता',
+  addressEnglishOnlyError: 'कृपया पता केवल अंग्रेज़ी भाषा में दर्ज करें।',
+  addressEnglishOnlyNote: 'कृपया पता केवल अंग्रेज़ी में दर्ज करें।',
   addressDetailedHint:
     'कृपया मकान नंबर, फ्लैट नंबर, सड़क और इलाके का नाम अवश्य दर्ज करें।',
   annadanamCommentsPlaceholder:
@@ -811,7 +818,8 @@ export const hi: TranslationDict = {
   homamDakshina1to10: '₹500 यदि आप 1 से 10 तारीख तक नामांकन करते हैं',
   homamDakshina11to20: '₹300 यदि आप 11 से 20 तारीख तक नामांकन करते हैं',
   homamDakshina21to25: '₹200 यदि आप 21 से 25 तारीख तक नामांकन करते हैं',
-  homamDakshina26plus: '₹100 यदि आप 26 तारीख से आगे नामांकन करते हैं',
+  homamDakshina26plus:
+    '₹500 यदि आप 26 तारीख से आगे नामांकन करते हैं। यह भुगतान अगले महीने के लिए माना जाएगा, आपकी अगली भुगतान तिथि {{date}} है।',
   homamDakshinaToday: 'आज आपकी दक्षिणा: ₹{{amount}}',
   homamDakshinaEveryMonth:
     'ये दरें हर महीने लागू होंगी, भुगतान की तारीख के आधार पर।',
@@ -1216,6 +1224,9 @@ export const hi: TranslationDict = {
 /** Telugu */
 export const te: TranslationDict = {
   ...en,
+  share: 'షేర్ చేయండి',
+  calculatedTotalCount: 'మొత్తం సంఖ్య : {{count}}',
+  autoSaveFailedNote: 'ఆటో-సేవ్ ఇప్పుడు సేవ్ చేయలేకపోయింది. మీ పురోగతిని సేవ్ చేయడానికి “సెషన్ సేవ్ చేయండి” నొక్కండి.',
   preferDate: 'ఇష్టపడే తేదీ',
   selectPreferDate: 'ఇష్టపడే తేదీని ఎంచుకోండి.',
   selectOccasion: 'సందర్భాన్ని ఎంచుకోండి.',
@@ -1248,6 +1259,8 @@ export const te: TranslationDict = {
   regionRequiredTitle: 'స్థలాన్ని జోడించండి',
   regionRequiredMessage: 'దయచేసి మీ ప్రాంతం లేదా స్థలం జోడించండి. ఇది తప్పనిసరి.',
   pinNotFound: 'ఆ పిన్ కోడ్ కనబడలేదు. చూసి మళ్లీ ప్రయత్నించండి.',
+  pinSelectPlace: 'మీ ప్రాంతాన్ని ఎంచుకోండి',
+  pinShowAllPlaces: 'అన్ని ప్రాంతాలు చూపించు',
   socialDetailsMessage: 'దయచేసి మీ మొబైల్, పుట్టిన తేదీ మరియు పిన్ కోడ్ నమోదు చేయండి.',
   enterDateOfBirth: 'పుట్టిన తేదీని DD-MM-YYYY రూపంలో నమోదు చేయండి.',
   tileRamakoti: 'రామ కోటి పుస్తకాలు',
@@ -1849,6 +1862,8 @@ export const te: TranslationDict = {
   updating: 'నవీకరిస్తోంది...',
   newOrSelectedAddress: 'కొత్త లేదా ఎంచుకున్న చిరునామా',
   deliveryAddress: 'డెలివరీ చిరునామా',
+  addressEnglishOnlyError: 'దయచేసి చిరునామాను ఇంగ్లీష్ భాషలో మాత్రమే నమోదు చేయండి.',
+  addressEnglishOnlyNote: 'దయచేసి చిరునామాను ఇంగ్లీష్‌లో మాత్రమే నమోదు చేయండి.',
   addressDetailedHint:
     'దయచేసి డోర్ నంబర్, ఫ్లాట్ నంబర్, వీధి మరియు ప్రాంతం పేరు తప్పకుండా నమోదు చేయండి.',
   annadanamCommentsPlaceholder:
@@ -1924,7 +1939,8 @@ export const te: TranslationDict = {
   homamDakshina1to10: '₹500 మీరు 1 నుండి 10వ తేదీ వరకు నమోదు చేసుకుంటే',
   homamDakshina11to20: '₹300 మీరు 11 నుండి 20వ తేదీ వరకు నమోదు చేసుకుంటే',
   homamDakshina21to25: '₹200 మీరు 21 నుండి 25వ తేదీ వరకు నమోదు చేసుకుంటే',
-  homamDakshina26plus: '₹100 మీరు 26వ తేదీ నుండి నమోదు చేసుకుంటే',
+  homamDakshina26plus:
+    '₹500 మీరు 26వ తేదీ నుండి నమోదు చేసుకుంటే. ఈ చెల్లింపు తదుపరి నెలకు పరిగణించబడుతుంది, మీ తదుపరి చెల్లింపు తేదీ {{date}}.',
   homamDakshinaToday: 'ఈరోజు మీ దక్షిణ: ₹{{amount}}',
   homamDakshinaEveryMonth:
     'ఈ రేట్లు ప్రతి నెలా వర్తిస్తాయి, మీరు చెల్లించే తేదీ ఆధారంగా.',

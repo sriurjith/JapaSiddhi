@@ -2,6 +2,9 @@ import en, {TranslationDict} from './en';
 
 export const or: TranslationDict = {
   ...en,
+  share: 'ସେୟାର୍ କରନ୍ତୁ',
+  calculatedTotalCount: 'ମୋଟ ସଂଖ୍ୟା : {{count}}',
+  autoSaveFailedNote: 'ଅଟୋ-ସେଭ୍ ଏବେ ସେଭ୍ କରିପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ଅଗ୍ରଗତି ସେଭ୍ କରିବାକୁ “ସେସନ୍ ସେଭ୍ କରନ୍ତୁ” ଦବାନ୍ତୁ।',
   preferDate: 'ପସନ୍ଦର ତାରିଖ',
   selectPreferDate: 'ପସନ୍ଦର ତାରିଖ ବାଛନ୍ତୁ।',
   selectOccasion: 'ଏକ ଅବସର ବାଛନ୍ତୁ।',
@@ -34,6 +37,8 @@ export const or: TranslationDict = {
   regionRequiredTitle: 'ସ୍ଥାନ ଯୋଡନ୍ତୁ',
   regionRequiredMessage: 'ଦୟାକରି ଆପଣଙ୍କ ଅଞ୍ଚଳ କିମ୍ବା ସ୍ଥାନ ଯୋଡନ୍ତୁ। ଏହା ଆବଶ୍ୟକ।',
   pinNotFound: 'ସେହି ପିନ୍ କୋଡ୍ ମିଳିଲା ନାହିଁ। ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+  pinSelectPlace: 'ଆପଣଙ୍କ ସ୍ଥାନ ବାଛନ୍ତୁ',
+  pinShowAllPlaces: 'ସମସ୍ତ ସ୍ଥାନ ଦେଖାନ୍ତୁ',
   socialDetailsMessage: 'ଦୟାକରି ମୋବାଇଲ୍, ଜନ୍ମତାରିଖ ଏବଂ ପିନ୍ କୋଡ୍ ଲେଖନ୍ତୁ।',
   enterDateOfBirth: 'ଜନ୍ମ ତାରିଖ DD-MM-YYYY ଭାବରେ ଲେଖନ୍ତୁ।',
   tileRamakoti: 'ରାମ କୋଟି ବହି',
@@ -619,6 +624,8 @@ export const or: TranslationDict = {
   savedAddresses: 'ସଞ୍ଚିତ ଠିକଣା',
   newOrSelectedAddress: 'ନୂଆ କିମ୍ବା ବାଛିଥିବା ଠିକଣା',
   deliveryAddress: 'ଡିଲିଭାରି ଠିକଣା',
+  addressEnglishOnlyError: 'ଦୟାକରି ଠିକଣା କେବଳ ଇଂରାଜୀ ଭାଷାରେ ଲେଖନ୍ତୁ।',
+  addressEnglishOnlyNote: 'ଦୟାକରି ଠିକଣା କେବଳ ଇଂରାଜୀରେ ଲେଖନ୍ତୁ।',
   addressDetailedHint:
     'ଦୟାକରି ଘର ନମ୍ବର, ଫ୍ଲାଟ୍ ନମ୍ବର, ରାସ୍ତା ଏବଂ ଅଞ୍ଚଳର ନାମ ଦର୍ଜ କରିବାକୁ ନିଶ୍ଚିତ କରନ୍ତୁ।',
   annadanamCommentsPlaceholder:
@@ -697,7 +704,8 @@ export const or: TranslationDict = {
   homamDakshina1to10: '₹500 ଯଦି ଆପଣ 1 ରୁ 10 ତାରିଖ ମଧ୍ୟରେ ନାମ ଲେଖନ୍ତି',
   homamDakshina11to20: '₹300 ଯଦି ଆପଣ 11 ରୁ 20 ତାରିଖ ମଧ୍ୟରେ ନାମ ଲେଖନ୍ତି',
   homamDakshina21to25: '₹200 ଯଦି ଆପଣ 21 ରୁ 25 ତାରିଖ ମଧ୍ୟରେ ନାମ ଲେଖନ୍ତି',
-  homamDakshina26plus: '₹100 ଯଦି ଆପଣ 26 ତାରିଖରୁ ନାମ ଲେଖନ୍ତି',
+  homamDakshina26plus:
+    '₹500 ଯଦି ଆପଣ 26 ତାରିଖରୁ ନାମ ଲେଖନ୍ତି। ଏହି ଦେୟ ପରବର୍ତ୍ତୀ ମାସ ପାଇଁ ଗଣାଯିବ, ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ଦେୟ ତାରିଖ {{date}}।',
   homamDakshinaToday: 'ଆଜି ଆପଣଙ୍କ ଦକ୍ଷିଣା: ₹{{amount}}',
   annaUpdatesTitle: 'ଅନ୍ନଦାନ ଅପଡେଟ୍',
   annaUpdatesStrip: 'ଅନ୍ନଦାନ ଅପଡେଟ୍',

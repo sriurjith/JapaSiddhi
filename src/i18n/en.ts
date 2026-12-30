@@ -10,6 +10,8 @@ const en = {
   on: 'On',
   off: 'Off',
   loading: 'Loading...',
+  loadingMantras: 'Loading mantras…',
+  unableToLoadRewards: 'Unable to load rewards.',
   devotee: 'Devotee',
   required: 'Required',
   or: 'OR',
@@ -229,7 +231,6 @@ const en = {
   houseStreet: 'House / street',
   creatingOrder: 'CREATING ORDER...',
   claimGift: 'CLAIM GIFT',
-  skipForNow: 'SKIP FOR NOW',
   confirmShippingAddress: 'Please confirm your shipping address.',
   couldNotCreateWelcomeGift: 'Could not create the welcome gift order.',
   enterFullNamePlaceholder: 'Enter Full Name',
@@ -363,7 +364,8 @@ const en = {
   homamDakshina1to10: '₹500 if you enroll from the 1st to the 10th',
   homamDakshina11to20: '₹300 if you enroll from the 11th to the 20th',
   homamDakshina21to25: '₹200 if you enroll from the 21st to the 25th',
-  homamDakshina26plus: '₹100 if you enroll from the 26th onwards',
+  homamDakshina26plus:
+    '₹500 if you enroll from the 26th onwards. This payment is consider for next month, Your next payment date is {{date}}.',
   homamDakshinaToday: 'Your dakshina today: ₹{{amount}}',
   homamDakshinaEveryMonth:
     'The same slabs apply every month, based on the date you pay.',
@@ -633,7 +635,6 @@ const en = {
   subjectLabel: 'Subject',
   issueSubjectPlaceholder: 'Issue subject',
   descriptionLabel: 'Description',
-  selected: 'Selected',
   tapToSelect: 'Tap to select',
   totalChants: 'Total chants',
   devoteesLabel: 'Number of devotees throughout the world',
@@ -954,6 +955,8 @@ const en = {
   regionRequiredMessage:
     'Please add your region or place. This is required.',
   pinNotFound: 'Could not find that PIN code. Check it and try again.',
+  pinSelectPlace: 'Select your place',
+  pinShowAllPlaces: 'Show all places',
   couldNotLoadMilestones: 'Could not load milestones.',
   noNotificationsYet: 'No notifications yet.',
   changePhoto: 'Change photo',
@@ -1093,6 +1096,8 @@ const en = {
   undoStatusTo: 'Undo status to',
   newOrSelectedAddress: 'New or selected address',
   deliveryAddress: 'Delivery address',
+  addressEnglishOnlyError: 'Please enter address in English language only.',
+  addressEnglishOnlyNote: 'Please enter the address in English only.',
   addressDetailedHint:
     'Please ensure to enter Door No., Flat No., Street and Area name.',
   annadanamCommentsPlaceholder:
@@ -1839,6 +1844,12 @@ const en = {
   awbNumberLabel: 'AWB number',
   trackOnDtdc: 'Track on DTDC',
   awbTrackHint: 'Use this AWB on DTDC to track this order only.',
+  trackIdLabel: 'Track ID',
+  trackOnPlatform: 'Track on {{courier}}',
+  platformTrackHint:
+    'Copy this ID, tap Track on {{courier}}, then paste the ID to track.',
+  platformTrackHintFilled:
+    'Tap Track to open {{courier}} with this ID already filled.',
   copyAwb: 'Copy',
   currentStatusPrefix: 'Current status: {{status}}',
   courierStatusDispatched: 'Dispatched',

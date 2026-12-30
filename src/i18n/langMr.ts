@@ -2,6 +2,9 @@ import en, {TranslationDict} from './en';
 
 export const mr: TranslationDict = {
   ...en,
+  share: 'शेअर करा',
+  calculatedTotalCount: 'एकूण संख्या : {{count}}',
+  autoSaveFailedNote: 'ऑटो-सेव्ह आता जतन करू शकले नाही. तुमची प्रगती जतन करण्यासाठी “सत्र जतन करा” दाबा.',
   preferDate: 'पसंतीची तारीख',
   selectPreferDate: 'पसंतीची तारीख निवडा.',
   selectOccasion: 'प्रसंग निवडा.',
@@ -34,6 +37,8 @@ export const mr: TranslationDict = {
   regionRequiredTitle: 'ठिकाण जोडा',
   regionRequiredMessage: 'कृपया तुमचा प्रदेश किंवा ठिकाण जोडा. हे आवश्यक आहे.',
   pinNotFound: 'तो पिन कोड सापडला नाही. तपासा आणि पुन्हा प्रयत्न करा.',
+  pinSelectPlace: 'तुमचे ठिकाण निवडा',
+  pinShowAllPlaces: 'सर्व ठिकाणे दाखवा',
   socialDetailsMessage: 'कृपया मोबाइल, जन्मतारीख आणि पिन कोड टाका.',
   enterDateOfBirth: 'जन्मतारीख DD-MM-YYYY या स्वरूपात लिहा.',
   tileRamakoti: 'राम कोटी पुस्तके',
@@ -617,6 +622,8 @@ export const mr: TranslationDict = {
   savedAddresses: 'जतन केलेले पत्ते',
   newOrSelectedAddress: 'नवीन किंवा निवडलेला पत्ता',
   deliveryAddress: 'वितरण पत्ता',
+  addressEnglishOnlyError: 'कृपया पत्ता फक्त इंग्रजी भाषेत टाका.',
+  addressEnglishOnlyNote: 'कृपया पत्ता फक्त इंग्रजीत टाका.',
   addressDetailedHint:
     'कृपया घर क्रमांक, फ्लॅट क्रमांक, रस्ता आणि परिसराचे नाव नक्की टाका.',
   annadanamCommentsPlaceholder:
@@ -695,7 +702,8 @@ export const mr: TranslationDict = {
   homamDakshina1to10: '₹500 जर तुम्ही १ ते १० तारखेपर्यंत नोंदणी केली',
   homamDakshina11to20: '₹300 जर तुम्ही ११ ते २० तारखेपर्यंत नोंदणी केली',
   homamDakshina21to25: '₹200 जर तुम्ही २१ ते २५ तारखेपर्यंत नोंदणी केली',
-  homamDakshina26plus: '₹100 जर तुम्ही २६ तारखेपासून पुढे नोंदणी केली',
+  homamDakshina26plus:
+    '₹500 जर तुम्ही २६ तारखेपासून पुढे नोंदणी केली. हे पेमेंट पुढील महिन्यासाठी मानले जाईल, तुमची पुढील पेमेंट तारीख {{date}}.',
   homamDakshinaToday: 'आजची तुमची दक्षिणा: ₹{{amount}}',
   annaUpdatesTitle: 'अन्नदान अपडेट्स',
   annaUpdatesStrip: 'अन्नदान अपडेट्स',

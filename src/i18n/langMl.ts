@@ -2,6 +2,9 @@ import en, {TranslationDict} from './en';
 
 export const ml: TranslationDict = {
   ...en,
+  share: 'പങ്കിടുക',
+  calculatedTotalCount: 'ആകെ എണ്ണം : {{count}}',
+  autoSaveFailedNote: 'ഓട്ടോ-സേവ് ഇപ്പോൾ സേവ് ചെയ്യാനായില്ല. നിങ്ങളുടെ പുരോഗതി സേവ് ചെയ്യാൻ “സെഷൻ സേവ് ചെയ്യുക” അമർത്തുക.',
   preferDate: 'ഇഷ്ട തീയതി',
   selectPreferDate: 'ഇഷ്ട തീയതി തിരഞ്ഞെടുക്കുക.',
   selectOccasion: 'ഒരു അവസരം തിരഞ്ഞെടുക്കുക.',
@@ -34,6 +37,8 @@ export const ml: TranslationDict = {
   regionRequiredTitle: 'സ്ഥലം ചേർക്കുക',
   regionRequiredMessage: 'നിങ്ങളുടെ പ്രദേശമോ സ്ഥലമോ ചേർക്കുക. ഇത് ആവശ്യമാണ്.',
   pinNotFound: 'ആ പിൻ കോഡ് കണ്ടെത്താനായില്ല. പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.',
+  pinSelectPlace: 'നിങ്ങളുടെ സ്ഥലം തിരഞ്ഞെടുക്കുക',
+  pinShowAllPlaces: 'എല്ലാ സ്ഥലങ്ങളും കാണിക്കുക',
   socialDetailsMessage: 'മൊബൈൽ, ജനനത്തീയതി, പിൻ കോഡ് എന്നിവ നൽകുക.',
   enterDateOfBirth: 'ജനനത്തീയതി DD-MM-YYYY രൂപത്തിൽ നൽകുക.',
   tileRamakoti: 'രാമ കോടി പുസ്തകങ്ങൾ',
@@ -614,6 +619,8 @@ export const ml: TranslationDict = {
   savedAddresses: 'സേവ് ചെയ്ത വിലാസങ്ങൾ',
   newOrSelectedAddress: 'പുതിയ അല്ലെങ്കിൽ തിരഞ്ഞെടുത്ത വിലാസം',
   deliveryAddress: 'ഡെലിവറി വിലാസം',
+  addressEnglishOnlyError: 'ദയവായി വിലാസം ഇംഗ്ലീഷ് ഭാഷയിൽ മാത്രം നൽകുക.',
+  addressEnglishOnlyNote: 'ദയവായി വിലാസം ഇംഗ്ലീഷിൽ മാത്രം നൽകുക.',
   addressDetailedHint:
     'ഡോർ നമ്പർ, ഫ്ലാറ്റ് നമ്പർ, തെരുവ്, പ്രദേശത്തിന്റെ പേര് എന്നിവ രേഖപ്പെടുത്താൻ ശ്രദ്ധിക്കുക.',
   annadanamCommentsPlaceholder:
@@ -693,7 +700,8 @@ export const ml: TranslationDict = {
   homamDakshina1to10: '₹500 നിങ്ങൾ 1 മുതൽ 10 വരെ എൻറോൾ ചെയ്താൽ',
   homamDakshina11to20: '₹300 നിങ്ങൾ 11 മുതൽ 20 വരെ എൻറോൾ ചെയ്താൽ',
   homamDakshina21to25: '₹200 നിങ്ങൾ 21 മുതൽ 25 വരെ എൻറോൾ ചെയ്താൽ',
-  homamDakshina26plus: '₹100 നിങ്ങൾ 26 മുതൽ എൻറോൾ ചെയ്താൽ',
+  homamDakshina26plus:
+    '₹500 നിങ്ങൾ 26 മുതൽ എൻറോൾ ചെയ്താൽ. ഈ പേയ്‌മെന്റ് അടുത്ത മാസത്തേക്ക് കണക്കാക്കും, നിങ്ങളുടെ അടുത്ത പേയ്‌മെന്റ് തീയതി {{date}}.',
   homamDakshinaToday: 'ഇന്നത്തെ നിങ്ങളുടെ ദക്ഷിണ: ₹{{amount}}',
   annaUpdatesTitle: 'അന്ന സന്തർപ്പണ അപ്‌ഡേറ്റുകൾ',
   annaUpdatesStrip: 'അന്ന സന്തർപ്പണ അപ്‌ഡേറ്റുകൾ',
