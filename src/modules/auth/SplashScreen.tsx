@@ -2,6 +2,7 @@ import React, {useCallback, useMemo, useState} from 'react';
 import {
   ActivityIndicator,
   Image,
+  Platform,
   StatusBar,
   StyleSheet,
   TouchableOpacity,
@@ -132,13 +133,15 @@ const SplashScreen = ({navigation}: Props) => {
           style={styles.hero}
           resizeMode="cover"
         />
-        <TouchableOpacity
-          style={[styles.creditHit, creditStyle]}
-          onPress={openSriUrjith}
-          activeOpacity={0.85}
-          accessibilityRole="link"
-          accessibilityLabel={DEVELOPED_BY}
-        />
+        {Platform.OS === 'ios' ? null : (
+          <TouchableOpacity
+            style={[styles.creditHit, creditStyle]}
+            onPress={openSriUrjith}
+            activeOpacity={0.85}
+            accessibilityRole="link"
+            accessibilityLabel={DEVELOPED_BY}
+          />
+        )}
         <TouchableOpacity
           style={[styles.hit, hitStyle]}
           onPress={getStarted}
