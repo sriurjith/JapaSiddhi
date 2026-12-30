@@ -341,14 +341,26 @@ app.get('/.well-known/assetlinks.json', (_req, res) => {
 });
 
 app.get('/api/v1/health', async (_, res) => {
-  // Lightweight liveness only — no full-table COUNTs.
-  // Heavy diagnostics were competing with real japa/home/progress traffic.
-  await database.query('SELECT 1');
+  // Liveness for Render. A slow database must not return 500 here:
+  // failed health checks restart the instance, and every restart used to
+  // recount every japa session, which made the slowdown worse.
+  let databaseState = database.getEngineName() || 'unknown';
+  try {
+    await Promise.race([
+      database.query('SELECT 1'),
+      new Promise((_, reject) => {
+        setTimeout(() => reject(new Error('database busy')), 2000);
+      }),
+    ]);
+  } catch (error) {
+    databaseState = `${databaseState}-busy`;
+    console.warn('[health] database check did not finish quickly:', error);
+  }
   res.status(200).json({
     success: true,
     message: 'API and database are healthy',
     data: {
-      database: database.getEngineName(),
+      database: databaseState,
       sqlitePath:
         database.getEngineName() === 'sqlite'
           ? getSqlitePath()
