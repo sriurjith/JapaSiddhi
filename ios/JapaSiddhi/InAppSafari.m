@@ -174,6 +174,23 @@
 @interface InAppSafari : NSObject <RCTBridgeModule>
 @end
 
+static BOOL JSIsJapaSiddhiPlayStoreURL(NSURL *url) {
+  NSString *absolute = url.absoluteString.lowercaseString ?: @"";
+  BOOL playHost = [absolute containsString:@"play.google.com"] ||
+                  [absolute containsString:@"market.android.com"] ||
+                  [absolute hasPrefix:@"market://"];
+  return playHost && [absolute containsString:@"id=com.japasiddhi"];
+}
+
+static void JSOpenAppStoreListing(RCTPromiseResolveBlock resolve) {
+  NSURL *store = [NSURL URLWithString:@"itms-apps://apps.apple.com/app/id6830778361"];
+  [UIApplication.sharedApplication openURL:store
+                                   options:@{}
+                         completionHandler:^(__unused BOOL opened) {
+                           resolve(nil);
+                         }];
+}
+
 @implementation InAppSafari
 
 RCT_EXPORT_MODULE()
@@ -190,7 +207,12 @@ RCT_EXPORT_MODULE()
 RCT_EXPORT_METHOD(open:(NSString *)link
                   resolver:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject) {
-  [self showPage:[NSURL URLWithString:link] resolver:resolve rejecter:reject];
+  NSURL *url = [NSURL URLWithString:link];
+  if (JSIsJapaSiddhiPlayStoreURL(url)) {
+    JSOpenAppStoreListing(resolve);
+    return;
+  }
+  [self showPage:url resolver:resolve rejecter:reject];
 }
 
 /// Opens the link's own app (WhatsApp, Google Meet...) if it is installed,
@@ -201,6 +223,10 @@ RCT_EXPORT_METHOD(openAppOrPage:(NSString *)link
   NSURL *url = [NSURL URLWithString:link];
   if (!url) {
     reject(@"open_failed", @"This link cannot be opened in the app.", nil);
+    return;
+  }
+  if (JSIsJapaSiddhiPlayStoreURL(url)) {
+    JSOpenAppStoreListing(resolve);
     return;
   }
   [UIApplication.sharedApplication openURL:url
@@ -217,6 +243,10 @@ RCT_EXPORT_METHOD(openAppOrPage:(NSString *)link
 - (void)showPage:(NSURL *)url
         resolver:(RCTPromiseResolveBlock)resolve
         rejecter:(RCTPromiseRejectBlock)reject {
+  if (JSIsJapaSiddhiPlayStoreURL(url)) {
+    JSOpenAppStoreListing(resolve);
+    return;
+  }
   NSString *scheme = url.scheme.lowercaseString;
   UIViewController *presenter = RCTPresentedViewController();
   // SFSafariViewController throws for anything other than http and https.
